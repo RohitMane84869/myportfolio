@@ -46,7 +46,7 @@ export default function RootLayout({
       <head>
         <link rel="preload" as="font" href="/fonts/geist.woff2" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className={`font-sans antialiased bg-background text-foreground`}>
+      <body className={`font-sans antialiased bg-background text-foreground`} suppressHydrationWarning>
         {children}
         <Analytics />
       </body>
