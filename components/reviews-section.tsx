@@ -87,9 +87,12 @@ export default function ReviewsSection() {
               <p className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto">
                 Share your feedback and help others discover my work!
               </p>
-              <button className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-accent transition-all duration-300 inline-block text-sm md:text-base shadow-lg hover:shadow-xl">
+              <a 
+                href="#contact" 
+                className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-accent transition-all duration-300 inline-block text-sm md:text-base shadow-lg hover:shadow-xl"
+              >
                 Leave a Review
-              </button>
+              </a>
             </div>
           </ScrollReveal>
         </div>

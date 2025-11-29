@@ -19,18 +19,27 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus("loading")
-
+    
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000))
+      const formData2 = new FormData()
+      formData2.append('name', formData.name)
+      formData2.append('email', formData.email)
+      formData2.append('message', formData.message)
+      formData2.append('_captcha', 'false')
+      
+      await fetch('https://formsubmit.co/rohitsmane765@gmail.com', {
+        method: 'POST',
+        body: formData2
+      })
+      
       setStatus("success")
       setFormData({ name: "", email: "", message: "" })
-      setTimeout(() => setStatus("idle"), 3000)
     } catch (error) {
       setStatus("error")
       setErrorMessage("Failed to send message. Please try again.")
-      setTimeout(() => setStatus("idle"), 3000)
     }
+    
+    setTimeout(() => setStatus("idle"), 3000)
   }
 
   return (
@@ -52,32 +61,32 @@ export default function ContactSection() {
           <ScrollReveal direction="up" delay={100}>
             <div className="bg-card border border-border/50 rounded-xl p-8 md:p-10 shadow-lg">
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-3">Your Name</label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-background border border-border/50 rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-foreground text-base"
-                    placeholder="John Doe"
-                  />
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label className="block text-sm font-semibold text-foreground mb-3">Email Address</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 bg-background border border-border/50 rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-foreground text-base"
-                    placeholder="john@example.com"
-                  />
+                {/* Name and Email Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-semibold text-foreground mb-3">Your Name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 bg-background border border-border/50 rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-foreground text-base"
+                      placeholder="John Doe"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-foreground mb-3">Email Address</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 bg-background border border-border/50 rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all text-foreground text-base"
+                      placeholder="john@example.com"
+                    />
+                  </div>
                 </div>
 
                 {/* Message */}
@@ -102,7 +111,7 @@ export default function ContactSection() {
                 >
                   {status === "loading" && <Loader2 size={20} className="animate-spin" />}
                   {status === "idle" && "Send Message"}
-                  {status === "loading" && "Sending..."}
+
                 </button>
 
                 {/* Status Messages */}
@@ -127,10 +136,10 @@ export default function ContactSection() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               {
-                href: "mailto:your.email@example.com",
+                href: "mailto:rohitsmane765@gmail.com",
                 icon: <Mail className="w-8 h-8 text-accent mx-auto mb-3" />,
                 title: "Email",
-                description: "your.email@example.com",
+                description: "rohitsmane765@gmail.com",
               },
               {
                 href: "https://linkedin.com",
